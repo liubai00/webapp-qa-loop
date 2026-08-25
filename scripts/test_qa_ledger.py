@@ -289,9 +289,10 @@ class LedgerV2CliTests(unittest.TestCase):
         self, rollback_authorized: bool = False, rollback_trigger: str | None = None,
     ) -> tuple[str, str, str, str, str]:
         self.init(mode="release", repair=False, depth="release-regression")
+        deployment_scope = "current task: deploy staging"
         target = self.target(
             "staging", "staging", "https://staging.example.test",
-            authorization="current task: deploy staging",
+            authorization=deployment_scope,
         )
         scenario = self.scenario(target, risk="A", level="R4", name="发布冒烟")
         pre = self.plan(target, "pre-deploy", "build", level="R3")
